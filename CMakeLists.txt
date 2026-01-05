@@ -1,17 +1,16 @@
 cmake_minimum_required(VERSION 3.10)
-project(space)
+project(main)
 
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+
+add_executable(main
+    src/main.cpp
+)
 
 find_package(SDL3 REQUIRED)
 
-file(GLOB_RECURSE SOURCES "src/*.cpp")
+# Optional includes and links
+# include_directories({{INCLUDE_DIRS}})
+target_link_libraries(main SDL3::SDL3)
 
-add_executable(space ${SOURCES})
-
-target_include_directories(
-  space PRIVATE ${OPENGL_INCLUDE_DIR} ${CMAKE_SRC_DIR}/include
-                ${CMAKE_SRC_DIR}/src)
-
-target_link_libraries(space SDL3::SDL3)
