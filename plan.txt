@@ -1,0 +1,39 @@
+# Guardian Engine - Project Plan
+
+## Created
+
+### Core (SDL3)
+- src/core/Application.h/cpp  - Main app with game loop
+- src/core/Renderer.h/cpp     - SDL3 renderer wrapper
+- src/core/Texture.h          - Texture wrapper
+- src/core/Input.h/cpp       - Keyboard/mouse input
+
+### Utils
+- src/utils/Logger.h/cpp     - Debug/Info/Warn/Error logging
+- src/utils/Assert.h/cpp     - Assert helpers
+- src/utils/Timer.h          - Delta time timer
+
+### Build
+- CMakeLists.txt             - Updated with all sources
+
+---
+
+## Planned
+
+### ECS System
+- src/ecs/Entity.h/cpp      - Base entity class
+- src/ecs/Component.h/cpp   - Base component
+- src/ecs/Transform.h/cpp   - Position/rotation/scale
+- src/ecs/Sprite.h/cpp      - Renderable sprite component
+
+### Core Game
+- src/core/Game.h/cpp       - Main game class (hooks into Application)
+
+### Math
+- src/utils/Vector2.h       - 2D vector math
+
+---
+
+## Usage
+
+Update Application::Update() and Application::Render() for game logic.

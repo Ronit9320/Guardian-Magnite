@@ -4,13 +4,19 @@ project(main)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-add_executable(main
+set(SOURCES
     src/main.cpp
+    src/core/Application.cpp
+    src/core/Renderer.cpp
+    src/core/Input.cpp
+    src/utils/Logger.cpp
+    src/utils/Assert.cpp
 )
+
+include_directories(${CMAKE_SOURCE_DIR}/src)
+
+add_executable(main ${SOURCES})
 
 find_package(SDL3 REQUIRED)
 
-# Optional includes and links
-# include_directories({{INCLUDE_DIRS}})
 target_link_libraries(main SDL3::SDL3)
-
